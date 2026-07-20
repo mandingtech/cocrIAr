@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CocrIAr · O sistema operacional do portfólio mineral · MandingTech</title>
+<meta name="description" content="Triagem, ranking e valuation de ativos minerais operados por IA — com os dados sempre no seu ambiente. Lançamento MandingTech.">
+<style>
+  :root{--navy:#0b1d3a;--navy2:#15315c;--navy3:#1e4880;--gold:#c9a961;--gold-l:#e8c878;--bg:#f6f4ef;--card:#fff;--ink:#1a2238;--muted:#5a6478;--line:#e0dbd0;--ok:#2e7d4f;--warn:#c98a1a;--bad:#a33232;--wa:#25d366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.on{opacity:1;transform:none}
+
+  /* ===== HERO ===== */
+  .hero{background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 55%,var(--navy3) 100%);color:#fff;padding:70px 24px 90px;position:relative;overflow:hidden;text-align:center}
+  .hero::before{content:'';position:absolute;top:-120px;right:-120px;width:480px;height:480px;background:radial-gradient(circle,rgba(201,169,97,.18) 0%,transparent 65%);pointer-events:none}
+  .hero::after{content:'';position:absolute;bottom:-160px;left:-100px;width:420px;height:420px;background:radial-gradient(circle,rgba(30,72,128,.5) 0%,transparent 65%);pointer-events:none}
+  .hero-inner{max-width:880px;margin:0 auto;position:relative}
+  .launch-badge{display:inline-block;background:var(--gold);color:var(--navy);padding:7px 20px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:26px;animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,169,97,.5)}50%{box-shadow:0 0 0 14px rgba(201,169,97,0)}}
+  .brand-line{font-size:12px;letter-spacing:4px;color:var(--gold);font-weight:600;margin-bottom:14px}
+  h1{font-size:clamp(38px,7vw,62px);font-weight:300;line-height:1.08;letter-spacing:-1px}
+  h1 b{color:var(--gold-l);font-weight:700}
+  .hero .tagline{font-size:clamp(17px,2.6vw,21px);color:rgba(255,255,255,.82);margin:22px auto 0;max-width:640px;font-weight:300}
+  .hero .tagline b{color:var(--gold-l);font-weight:600}
+  .hero-ctas{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 30px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:var(--gold);color:var(--navy);box-shadow:0 4px 16px rgba(201,169,97,.35)}
+  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+  .scroll-hint{margin-top:52px;font-size:12px;color:rgba(255,255,255,.5);letter-spacing:2px;text-transform:uppercase}
+  .scroll-hint::after{content:'▼';display:block;margin-top:6px;animation:bob 1.6s infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+  /* ===== SECTIONS ===== */
+  section{padding:72px 24px}
+  .inner{max-width:1020px;margin:0 auto}
+  .kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+  h2{font-size:clamp(26px,4.5vw,38px);color:var(--navy);font-weight:600;line-height:1.15;margin-bottom:14px;letter-spacing:-.5px}
+  .lead{font-size:17px;color:var(--muted);max-width:760px}
+  .lead b{color:var(--navy)}
+
+  /* dores */
+  .pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:38px}
+  .pain{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:10px;padding:24px;box-shadow:0 3px 14px rgba(11,29,58,.06)}
+  .pain .ico{font-size:30px;margin-bottom:12px}
+  .pain h3{font-size:17px;color:var(--navy);margin-bottom:8px}
+  .pain p{font-size:14px;color:var(--muted)}
+
+  /* ciclo */
+  .sec-alt{background:#fff}
+  .cycle{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;align-items:stretch}
+  .cyc{flex:1;min-width:150px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:18px 14px;text-align:center;position:relative}
+  .cyc .n{width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold-l);font-weight:800;font-size:14px;display:grid;place-items:center;margin:0 auto 10px}
+  .cyc h4{font-size:13.5px;color:var(--navy);margin-bottom:5px}
+  .cyc p{font-size:12px;color:var(--muted);line-height:1.45}
+
+  /* dual valuation demo */
+  .demo-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin-top:36px;box-shadow:0 6px 24px rgba(11,29,58,.09)}
+  .demo-note{font-size:11px;color:var(--muted);text-align:center;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
+  .demo-toggle{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+  .demo-toggle button{padding:10px 22px;border-radius:22px;border:1.5px solid var(--line);background:#fff;color:var(--muted);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s}
+  .demo-toggle button.on-d{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+  .demo-toggle button.on-c{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .demo-stage{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+  @media(max-width:720px){.demo-stage{grid-template-columns:1fr}}
+  .npv-box{text-align:center;padding:26px 16px;border-radius:12px;transition:all .4s}
+  .npv-box .l{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;opacity:.75}
+  .npv-box .v{font-size:clamp(34px,6vw,52px);font-weight:800;line-height:1.1;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+  .npv-box .s{font-size:13px;opacity:.8}
+  .mode-d .npv-box{background:#f8f0dd;color:#7a5f1d;border:2px solid var(--gold)}
+  .mode-c .npv-box{background:#e8edf5;color:var(--navy);border:2px solid var(--navy)}
+  .adj-table{width:100%;border-collapse:collapse;font-size:13px}
+  .adj-table th{text-align:left;padding:7px 9px;background:#f4f1ea;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+  .adj-table td{padding:7px 9px;border-bottom:1px solid var(--line)}
+  .adj-table .d{color:var(--bad);font-weight:600}
+  .adj-table .c{color:var(--ok);font-weight:600}
+  .realism{margin-top:16px;text-align:center;font-size:14px;color:var(--muted)}
+  .realism b{color:var(--bad);font-size:19px}
+
+  /* features */
+  .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:38px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;transition:transform .2s,box-shadow .2s;box-shadow:0 3px 14px rgba(11,29,58,.05)}
+  .feat:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(11,29,58,.12);border-color:var(--gold)}
+  .feat .ico{font-size:30px;margin-bottom:12px}
+  .feat h3{font-size:16.5px;color:var(--navy);margin-bottom:8px}
+  .feat p{font-size:13.5px;color:var(--muted)}
+  .feat p b{color:var(--navy)}
+
+  /* local-first */
+  .lock-band{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:16px;padding:44px 34px;margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+  @media(max-width:680px){.lock-band{grid-template-columns:1fr;text-align:center}}
+  .lock-band .big{font-size:56px}
+  .lock-band h3{font-size:24px;color:var(--gold-l);margin-bottom:10px}
+  .lock-band p{font-size:15px;color:rgba(255,255,255,.85)}
+  .lock-band p b{color:#fff}
+
+  /* para quem */
+  .who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:34px}
+  .who{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;text-align:center}
+  .who .ico{font-size:26px;margin-bottom:8px}
+  .who h4{font-size:14.5px;color:var(--navy);margin-bottom:6px}
+  .who p{font-size:12.5px;color:var(--muted)}
+
+  /* CTA final */
+  .cta-final{background:linear-gradient(150deg,var(--navy) 0%,var(--navy3) 100%);color:#fff;text-align:center;padding:80px 24px}
+  .cta-final h2{color:#fff}
+  .cta-final h2 b{color:var(--gold-l)}
+  .cta-final p{color:rgba(255,255,255,.8);max-width:560px;margin:0 auto 34px}
+  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 4px 16px rgba(37,211,102,.35)}
+  .micro{margin-top:26px;font-size:12px;color:rgba(255,255,255,.45)}
+
+  footer{background:#08152b;color:rgba(255,255,255,.55);text-align:center;padding:26px 20px;font-size:12px;line-height:1.8}
+  footer b{color:var(--gold)}
+  .disclaimer-ribbon{background:#fff8e6;border-top:1px solid #eadfc0;border-bottom:1px solid #eadfc0;text-align:center;padding:9px 16px;font-size:12px;color:#7a6428}
+
+  /* video demo */
+  .video-shell{background:var(--navy);border-radius:14px;padding:14px 14px 10px;margin-top:36px;box-shadow:0 14px 44px rgba(11,29,58,.28)}
+  .video-chrome{display:flex;gap:6px;margin-bottom:10px;padding-left:4px;align-items:center}
+  .video-chrome span{width:11px;height:11px;border-radius:50%}
+  .video-chrome span:nth-child(1){background:#e0655a}
+  .video-chrome span:nth-child(2){background:#e0b355}
+  .video-chrome span:nth-child(3){background:#61b866}
+  .video-chrome .vc-title{margin-left:10px;font-size:11px;color:rgba(255,255,255,.55);letter-spacing:1px}
+  .video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-caption{text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px}
+  .video-caption a{color:var(--navy2);font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="launch-badge">🚀 Lançamento</div>
+    <div class="brand-line">MANDINGTECH APRESENTA</div>
+    <h1><b>CocrIAr</b><br>o sistema operacional<br>do portfólio mineral</h1>
+    <p class="tagline">Triagem, ranking e <b>valuation de ativos minerais operados por IA</b> — do data room bruto à decisão de comitê, com os dados <b>sempre no seu ambiente</b>.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="https://wa.me/5511984877372?text=Ol%C3%A1%20Manuel!%20Vi%20o%20lan%C3%A7amento%20do%20CocrIAr%20no%20LinkedIn%20e%20quero%20agendar%20uma%20demo." target="_blank" rel="noopener">Agendar demo de 20 min</a>
+      <a class="btn btn-ghost" href="#demo-video">▶ Assistir a demo</a>
+      <a class="btn btn-ghost" href="#como-funciona">Ver como funciona ↓</a>
+    </div>
+    <div class="scroll-hint">Role para conhecer</div>
+  </div>
+</div>
+
+<div class="disclaimer-ribbon">⚠️ Todos os projetos, números e valores exibidos nesta página — inclusive na demo animada — são <b>fictícios e meramente ilustrativos</b>.</div>
+
+<!-- ===== DOR ===== -->
+<section>
+  <div class="inner">
+    <div class="reveal">
+      <div class="kicker">O problema</div>
+      <h2>Todo data room chega prometendo uma mina de ouro.</h2>
+      <p class="lead">Quem avalia oportunidades minerais no Brasil conhece a rotina: PDFs desorganizados, "reservas" sem padrão CRIRSCO, preços de commodity errados, CAPEX de garimpo apresentado como projeto formal — e semanas de trabalho manual para descobrir o que é real.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain reveal"><div class="ico">📚</div><h3>Data rooms caóticos</h3><p>Centenas de páginas heterogêneas por ativo. Extrair, conferir e estruturar consome semanas de geólogo sênior.</p></div>
+      <div class="pain reveal"><div class="ico">🎈</div><h3>Valuations inflados</h3><p>O material do vendedor mistura recurso especulativo com reserva, usa preço fora da realidade e omite premissas — e cada ativo chega num formato diferente.</p></div>
+      <div class="pain reveal"><div class="ico">🔓</div><h3>Confidencialidade em risco</h3><p>Subir data rooms sigilosos para plataformas de terceiros é inaceitável em negociações pré-deal — mas planilha solta também não é gestão.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CICLO ===== -->
+<section class="sec-alt" id="como-funciona">
+  <div class="inner">
+    <div class="reveal">
+      <div class="kicker">A solução</div>
+      <h2>Da pasta de PDFs à decisão de comitê — em um fluxo só.</h2>
+      <p class="lead">Você arrasta o data room para uma pasta e conversa com a plataforma em linguagem natural. A IA faz o trabalho pesado, sob <b>10 regras de governança auditáveis</b> — e cada número carrega a página-fonte de onde veio.</p>
+    </div>
+    <div class="cycle">
+      <div class="cyc reveal"><div class="n">1</div><h4>Data room chega</h4><p>PDFs, planilhas e mapas numa pasta</p></div>
+      <div class="cyc reveal"><div class="n">2</div><h4>IA extrai e pontua</h4><p>Ficha estruturada + índice de qualidade em 5 dimensões (0-100)</p></div>
+      <div class="cyc reveal"><div class="n">3</div><h4>Valuation Declarado</h4><p>O que a fonte afirma, as-is, com documento e página citados</p></div>
+      <div class="cyc reveal"><div class="n">4</div><h4>Valuation Crítico</h4><p>Cada premissa confrontada com benchmarks públicos</p></div>
+      <div class="cyc reveal"><div class="n">5</div><h4>Teaser bilíngue</h4><p>Documento de 7 abas PT+EN gerado automaticamente</p></div>
+      <div class="cyc reveal"><div class="n">6</div><h4>Pipeline até o deal</h4><p>Funil auditável: NDA → DD → negociação → closing</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIDEO DEMO ===== -->
+<section id="demo-video">
+  <div class="inner">
+    <div class="reveal">
+      <div class="kicker">Veja em ação</div>
+      <h2>Um giro pela plataforma, tela a tela.</h2>
+      <p class="lead">Demo animada do CocrIAr — mapa GIS com camadas do setor mineral brasileiro, ranking MQI, valuation dual-cenário e pipeline, na sequência em que o usuário vive o produto. <b>Todos os projetos e valores exibidos são fictícios.</b></p>
+    </div>
+    <div class="video-shell reveal">
+      <div class="video-chrome"><span></span><span></span><span></span><div class="vc-title">CocrIAr · Mineral Asset Operating System — demo animada · dados fictícios</div></div>
+      <div class="video-frame">
+        <iframe src="CocrIAr_demo_animado.html" loading="lazy" allow="fullscreen" allowfullscreen title="Demo animada CocrIAr (dados fictícios)"></iframe>
+      </div>
+    </div>
+    <p class="video-caption">▶ Reprodução automática · <a href="CocrIAr_demo_animado.html" target="_blank" rel="noopener">abrir em tela cheia ↗</a></p>
+  </div>
+</section>
+
+<!-- ===== DUAL VALUATION ===== -->
+<section class="sec-alt">
+  <div class="inner">
+    <div class="reveal">
+      <div class="kicker">O diferencial exclusivo</div>
+      <h2>Duas verdades, lado a lado. Nunca misturadas.</h2>
+      <p class="lead">O CocrIAr separa estruturalmente o que o <b>vendedor declara</b> do que os <b>benchmarks públicos sustentam</b>. A distância entre os dois números é o seu mapa de risco. Experimente:</p>
+    </div>
+    <div class="demo-wrap reveal">
+      <div class="demo-note">Demonstração interativa · "Projeto Aurora" · dados 100% fictícios</div>
+      <div class="demo-toggle">
+        <button id="btn-d" class="on-d" onclick="setMode('d')">📜 Visão do Vendedor</button>
+        <button id="btn-c" onclick="setMode('c')">🧭 Visão Crítica (benchmarks)</button>
+      </div>
+      <div class="demo-stage mode-d" id="stage">
+        <div class="npv-box">
+          <div class="l" id="npv-label">NPV declarado pela fonte</div>
+          <div class="v" id="npv-value">US$ 480 M</div>
+          <div class="s" id="npv-sub">"projeto pronto para produção"</div>
+        </div>
+        <div>
+          <table class="adj-table">
+            <tr><th>Premissa</th><th id="col-h">Declarado</th></tr>
+            <tr><td>Preço da commodity</td><td id="r1" class="d">US$ 3.400/oz (spot de pico)</td></tr>
+            <tr><td>Recurso</td><td id="r2" class="d">2,1 Moz "medidos" (sem QP)</td></tr>
+            <tr><td>Recovery metalúrgica</td><td id="r3" class="d">92% (assumida, sem testwork)</td></tr>
+            <tr><td>CAPEX</td><td id="r4" class="d">US$ 18 M</td></tr>
+            <tr><td>Taxa de desconto</td><td id="r5" class="d">não aplicada</td></tr>
+          </table>
+          <div class="realism" id="realism" style="visibility:hidden">Fator de realismo: <b>0,17×</b> — a visão crítica enxerga 17% do valor declarado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FUNCIONALIDADES ===== -->
+<section>
+  <div class="inner">
+    <div class="reveal">
+      <div class="kicker">Funcionalidades</div>
+      <h2>Um cockpit completo para o portfólio.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal"><div class="ico">🗺️</div><h3>GIS integrado</h3><p>Seus ativos num mapa interativo, sobre camadas públicas de contexto: <b>centenas de minas brasileiras e barragens de rejeitos</b> já embarcadas.</p></div>
+      <div class="feat reveal"><div class="ico">📊</div><h3>Ranking objetivo (MQI)</h3><p>Nota 0-100 em 5 dimensões — geologia, consistência, maturidade, situação minerária, ESG. <b>A mesma régua para todos os ativos.</b></p></div>
+      <div class="feat reveal"><div class="ico">🫧</div><h3>Gráfico de cenários</h3><p>Maturidade × qualidade × valor, com um clique para alternar entre <b>valor declarado e valor crítico</b> de todo o portfólio.</p></div>
+      <div class="feat reveal"><div class="ico">📈</div><h3>Biblioteca de benchmarks</h3><p>Preços longo-prazo, custos de peers, capex intensity e recoveries por tipo de minério — <b>toda premissa com fonte e data citadas</b>.</p></div>
+      <div class="feat reveal"><div class="ico">🎯</div><h3>Pipeline auditável</h3><p>Funil de 11 estágios com timestamps obrigatórios + CRM de contrapartes com histórico que nunca se apaga.</p></div>
+      <div class="feat reveal"><div class="ico">📄</div><h3>Teasers automáticos</h3><p>Documentos bilíngues de 7 abas com simulador financeiro interativo — <b>padronizados para o comitê ou para o investidor</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LOCAL FIRST ===== -->
+<section>
+  <div class="inner">
+    <div class="lock-band reveal">
+      <div class="big">🔒</div>
+      <div>
+        <h3>Seus data rooms nunca saem do seu ambiente.</h3>
+        <p>O CocrIAr tem arquitetura <b>local-first</b>: nada de subir documentos sigilosos para a nuvem de terceiros. A plataforma roda na <b>sua infraestrutura</b>, com a IA operando sob os termos corporativos da sua própria licença — e você mantém propriedade total dos dados e análises.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PARA QUEM ===== -->
+<section class="sec-alt">
+  <div class="inner">
+    <div class="reveal">
+      <div class="kicker">Para quem</div>
+      <h2>Feito para quem decide sobre ativos minerais.</h2>
+    </div>
+    <div class="who-grid">
+      <div class="who reveal"><div class="ico">⛏️</div><h4>Mineradoras</h4><p>Times de novos negócios e M&A avaliando oportunidades com régua única</p></div>
+      <div class="who reveal"><div class="ico">🌐</div><h4>Tradings & investidores</h4><p>Triagem rápida de dezenas de teasers com ceticismo estruturado</p></div>
+      <div class="who reveal"><div class="ico">🧭</div><h4>Consultorias & geotecnologia</h4><p>Padronização de entregáveis de avaliação para seus clientes</p></div>
+      <div class="who reveal"><div class="ico">🏛️</div><h4>Titulares de ativos</h4><p>Preparação de data rooms e teasers no padrão que o investidor exige</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-final">
+  <div class="inner reveal">
+    <div class="kicker" style="color:var(--gold-l)">Lançamento oficial</div>
+    <h2>Veja o CocrIAr rodando <b>com um ativo de verdade</b>.</h2>
+    <p>Demo ao vivo de 20 minutos: você traz um data room (ou usamos um caso demonstrativo) e acompanha o ciclo completo — extração, MQI, valuation dual e teaser.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-wa" href="https://wa.me/5511984877372?text=Ol%C3%A1%20Manuel!%20Vi%20o%20lan%C3%A7amento%20do%20CocrIAr%20no%20LinkedIn%20e%20quero%20agendar%20uma%20demo." target="_blank" rel="noopener">💬 Agendar pelo WhatsApp</a>
+      <a class="btn btn-ghost" href="mailto:manuel@mandingtech.com?subject=Demo%20CocrIAr%20—%20vim%20do%20LinkedIn">✉ manuel@mandingtech.com</a>
+    </div>
+    <div class="micro">Implantação white-label na sua infraestrutura · treinamento incluído · benchmarks atualizados semestralmente</div>
+  </div>
+</section>
+
+<footer>
+  <b>CocrIAr</b> · Mineral Asset Operating System · uma criação <b>MandingTech</b><br>
+  Manuel Silveira Corrêa · Geólogo · QP em Valuation · São Paulo/BR<br>
+  © 2026 MandingTech — Manuel S. Corrêa Geologia Ltda. · Conteúdo ilustrativo: projetos e valores exibidos são fictícios.
+</footer>
+
+<script>
+// Scroll reveal
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Demo dual-cenário (dados FICTÍCIOS)
+const D = {
+  label:'NPV declarado pela fonte', value:'US$ 480 M', sub:'"projeto pronto para produção"', colH:'Declarado', cls:'d',
+  rows:['US$ 3.400/oz (spot de pico)','2,1 Moz "medidos" (sem QP)','92% (assumida, sem testwork)','US$ 18 M','não aplicada'],
+  showRealism:false
+};
+const C = {
+  label:'NPV crítico (mid do range)', value:'US$ 82 M', sub:'range US$ 30–160 M · confiança baixa até re-sondagem', colH:'Benchmark (fonte citada)', cls:'c',
+  rows:['US$ 2.500/oz (consenso longo prazo)','0,6–0,9 Moz (pós-haircut não-CRIRSCO)','78-85% (peers do mesmo tipo de minério)','US$ 95 M (capex intensity de mercado)','8% real (padrão setorial)'],
+  showRealism:true
+};
+function setMode(m){
+  const cfg = m==='d' ? D : C;
+  const stage = document.getElementById('stage');
+  stage.className = 'demo-stage ' + (m==='d' ? 'mode-d' : 'mode-c');
+  document.getElementById('btn-d').className = m==='d' ? 'on-d' : '';
+  document.getElementById('btn-c').className = m==='c' ? 'on-c' : '';
+  document.getElementById('npv-label').textContent = cfg.label;
+  document.getElementById('npv-value').textContent = cfg.value;
+  document.getElementById('npv-sub').textContent = cfg.sub;
+  document.getElementById('col-h').textContent = cfg.colH;
+  for(let i=1;i<=5;i++){
+    const td = document.getElementById('r'+i);
+    td.textContent = cfg.rows[i-1];
+    td.className = cfg.cls;
+  }
+  document.getElementById('realism').style.visibility = cfg.showRealism ? 'visible' : 'hidden';
+}
+</script>
+</body>
+</html>
